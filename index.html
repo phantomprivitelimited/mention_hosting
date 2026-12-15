@@ -243,7 +243,7 @@ footer li a,footer p{color:var(--mute);font-size:15px}footer li a:hover{color:#f
     <button id="closeAdmin" style="position:absolute;top:20px;right:20px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer">&times;</button>
     <div id="adminLogin">
       <h2 style="font-size:24px;margin-bottom:14px">Admin Full Access Control</h2>
-      <p style="color:var(--mute);margin-bottom:20px">Enter passcode for full administrative permissions (Default passcode: <code style="color:var(--cyan)">admin123</code>)</p>
+      <p style="color:var(--mute);margin-bottom:20px">Enter passcode for full administrative permissions.</p>
       <input type="password" id="adminPass" placeholder="Enter passcode" style="width:100%;padding:14px 16px;background:rgba(5,9,18,0.8);border:1px solid var(--line);border-radius:12px;color:#fff;margin-bottom:16px;font-size:16px">
       <button class="btn pri" id="loginBtn">Unlock Full Admin Control</button>
       <p id="loginErr" style="color:#ef4444;margin-top:12px"></p>
@@ -481,7 +481,7 @@ loginBtn.onclick=()=>{
     adminDashboard.style.display="block";
     renderAdminTab(currentAdminTab);
   } else {
-    loginErr.textContent="Incorrect passcode. Default is admin123";
+    loginErr.textContent="Incorrect passcode.";
   }
 };
 
