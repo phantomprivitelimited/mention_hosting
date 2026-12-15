@@ -233,35 +233,35 @@ footer li a,footer p{color:var(--mute);font-size:15px}footer li a:hover{color:#f
 <footer><div class="wrap"><div class="fg">
 <div><a class="logo" href="#home"><span>Mention<b>.hosting</b></span></a><p style="margin-top:12px">Accessible, straightforward hosting for communities, developers, creators, and server owners.</p></div>
 <div><h4>Quick links</h4><ul><li><a href="#home">Home</a></li><li><a href="#plans">Hosting Plans</a></li><li><a href="#features">Features</a></li><li><a href="#about">About Us</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-<div><h4>Hosting</h4><ul><li><a href="#plans" data-tab="0">AMD EPYC Cloud</a></li><li><a href="#plans" data-tab="1">Classic Minecraft</a></li><li><a href="#plans" data-tab="2">Domain Registration</a></li><li><a href="#plans" data-tab="3">Discord Bot Hosting</a></li></ul></div>
+<div><h4>Hosting</h4><ul id="footerHostingLinks"></ul></div>
 <div><h4>Community</h4><p style="margin:0 0 14px">Purchases and support happen on Discord.</p><a class="btn pri sm" id="footerDiscord" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Join the Mention.hosting Community</a></div>
 </div><div class="copy">© <span id="yr">2026</span> Mention.hosting. All rights reserved.</div></div></footer>
 
 <!-- Admin Modal -->
-<div id="adminModal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(5,9,18,0.9);backdrop-filter:blur(16px);overflow-y:auto;padding:40px 20px;">
-  <div class="glass" style="max-width:850px;margin:0 auto;padding:34px;position:relative;">
+<div id="adminModal" style="display:none;position:fixed;inset:0;z-index:999;background:rgba(5,9,18,0.92);backdrop-filter:blur(16px);overflow-y:auto;padding:40px 20px;">
+  <div class="glass" style="max-width:920px;margin:0 auto;padding:34px;position:relative;">
     <button id="closeAdmin" style="position:absolute;top:20px;right:20px;background:none;border:0;color:#fff;font-size:26px;cursor:pointer">&times;</button>
     <div id="adminLogin">
-      <h2 style="font-size:24px;margin-bottom:14px">Admin Panel Authentication</h2>
-      <p style="color:var(--mute);margin-bottom:20px">Enter admin passcode to edit website content (Default passcode: <code style="color:var(--cyan)">admin123</code>)</p>
+      <h2 style="font-size:24px;margin-bottom:14px">Admin Full Access Control</h2>
+      <p style="color:var(--mute);margin-bottom:20px">Enter passcode for full administrative permissions (Default passcode: <code style="color:var(--cyan)">admin123</code>)</p>
       <input type="password" id="adminPass" placeholder="Enter passcode" style="width:100%;padding:14px 16px;background:rgba(5,9,18,0.8);border:1px solid var(--line);border-radius:12px;color:#fff;margin-bottom:16px;font-size:16px">
-      <button class="btn pri" id="loginBtn">Access Admin Panel</button>
+      <button class="btn pri" id="loginBtn">Unlock Full Admin Control</button>
       <p id="loginErr" style="color:#ef4444;margin-top:12px"></p>
     </div>
     <div id="adminDashboard" style="display:none">
-      <h2 style="font-size:26px;margin-bottom:6px">Website Control & Edit Panel</h2>
-      <p style="color:var(--mute);margin-bottom:20px">Manually manage text, pricing, plans, domains, and customer reviews. Changes apply immediately.</p>
+      <h2 style="font-size:26px;margin-bottom:6px">Master Admin Control Panel</h2>
+      <p style="color:var(--mute);margin-bottom:20px">Create categories, edit/delete plans, manage domain TLDs, FAQs, reviews, and site texts with absolute permission.</p>
       <div class="tabs glass" style="margin-bottom:24px;display:flex;gap:6px;flex-wrap:wrap" id="adminTabs">
         <button class="adm-tab" data-at="general" aria-selected="true" style="background:var(--blue);color:#fff">General & Hero</button>
-        <button class="adm-tab" data-at="epyc" aria-selected="false">EPYC Plans</button>
-        <button class="adm-tab" data-at="classic" aria-selected="false">Classic Plans</button>
+        <button class="adm-tab" data-at="categories" aria-selected="false">Categories & Plans</button>
         <button class="adm-tab" data-at="domains" aria-selected="false">Domains</button>
+        <button class="adm-tab" data-at="faqs" aria-selected="false">FAQs</button>
         <button class="adm-tab" data-at="reviews" aria-selected="false">Reviews</button>
       </div>
       <div id="adminContent" style="max-height:60vh;overflow-y:auto;padding-right:10px"></div>
       <div style="display:flex;gap:12px;margin-top:24px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:20px">
-        <button class="btn pri" id="saveAdmin">Save & Apply Changes</button>
-        <button class="btn" id="resetAdmin" style="border-color:#ef4444;color:#ef4444">Reset to Defaults</button>
+        <button class="btn pri" id="saveAdmin">Save & Apply All Changes</button>
+        <button class="btn" id="resetAdmin" style="border-color:#ef4444;color:#ef4444">Reset Website to Defaults</button>
       </div>
     </div>
   </div>
@@ -276,28 +276,71 @@ const defaultSiteConfig = {
 };
 
 let siteConfig = JSON.parse(localStorage.getItem("mention_site_config") || JSON.stringify(defaultSiteConfig));
-let EPYC_MC = JSON.parse(localStorage.getItem("mention_epyc_mc") || JSON.stringify([
-  ["Dirt","50%","2 GB","10 GB NVMe","₹80 /month"],
-  ["Stone","100%","4 GB","15 GB NVMe","₹160 /month"],
-  ["Iron","200%","8 GB","20 GB NVMe","₹320 /month"],
-  ["Redstone","300%","12 GB","30 GB NVMe","₹480 /month","Community Choice"],
-  ["Gold","400%","16 GB","40 GB NVMe","₹640 /month","Pro Performance"],
-  ["Lapis","600%","24 GB","60 GB NVMe","₹960 /month"],
-  ["Ultimate","750%","30 GB","75 GB NVMe","₹1,200 /month"]
+
+// Categories & plans storage: array of { name: string, plans: [ [name, cpu, ram, storage, price, badge], ... ], specs: [string, ...] }
+let CATEGORIES = JSON.parse(localStorage.getItem("mention_categories") || JSON.stringify([
+  {
+    name: "AMD EPYC Cloud",
+    type: "plans",
+    plans: [
+      ["Dirt","50%","2 GB","10 GB NVMe","₹80 /month"],
+      ["Stone","100%","4 GB","15 GB NVMe","₹160 /month"],
+      ["Iron","200%","8 GB","20 GB NVMe","₹320 /month"],
+      ["Redstone","300%","12 GB","30 GB NVMe","₹480 /month","Community Choice"],
+      ["Gold","400%","16 GB","40 GB NVMe","₹640 /month","Pro Performance"],
+      ["Lapis","600%","24 GB","60 GB NVMe","₹960 /month"],
+      ["Ultimate","750%","30 GB","75 GB NVMe","₹1,200 /month"]
+    ],
+    specs: ["Processor: AMD EPYC 7C13","DDoS Protection","98.765% Uptime Target","24/7 Support"]
+  },
+  {
+    name: "Classic Minecraft",
+    type: "plans",
+    plans: [
+      ["Dirt","100%","2 GB","15 GB NVMe SSD","₹60 /month"],
+      ["Iron","200%","4 GB","30 GB NVMe SSD","₹120 /month"],
+      ["Redstone","200%","6 GB","30 GB NVMe SSD","₹170 /month"],
+      ["Diamond","400%","8 GB","60 GB NVMe SSD","₹230 /month","Popular Plan"],
+      ["Netherite","600%","16 GB","120 GB NVMe SSD","₹560 /month"]
+    ],
+    specs: ["Processor: Intel Xeon","OVH DDoS Protection","Ultra Fast Network","24/7 Uptime","Singapore And India Nodes","Full Panel Access"]
+  },
+  {
+    name: "Domain Registration",
+    type: "domains"
+  },
+  {
+    name: "Discord Bot Hosting",
+    type: "coming"
+  },
+  {
+    name: "VPS Hosting",
+    type: "coming"
+  },
+  {
+    name: "Web Hosting",
+    type: "coming"
+  }
 ]));
-let CLASSIC_MC = JSON.parse(localStorage.getItem("mention_classic_mc") || JSON.stringify([
-  ["Dirt","100%","2 GB","15 GB NVMe SSD","₹60 /month"],
-  ["Iron","200%","4 GB","30 GB NVMe SSD","₹120 /month"],
-  ["Redstone","200%","6 GB","30 GB NVMe SSD","₹170 /month"],
-  ["Diamond","400%","8 GB","60 GB NVMe SSD","₹230 /month","Popular Plan"],
-  ["Netherite","600%","16 GB","120 GB NVMe SSD","₹560 /month"]
-]));
+
 let DOMAINS_DATA = JSON.parse(localStorage.getItem("mention_domains") || JSON.stringify({
   popular: [["xyz", "From ₹549/year"], ["fun", "From ₹339/year"], ["net", "From ₹1389/year"], ["in", "From ₹999/year"]],
   expensive: [["gg", "From ₹7999/year"], ["com", "From ₹999/year"], ["org", "From ₹899/year"], ["lu", "From ₹3549/year"]],
   other: [["site", "From ₹359/year"], ["lol", "From ₹569/year"], ["club", "From ₹829/year"], ["online", "From ₹399/year"]],
   features: ["Instant Registration", "Free DNS Management", "Domain Transfers Available", "WHOIS Privacy Available", "24/7 Support"]
 }));
+
+let FAQS_DATA = JSON.parse(localStorage.getItem("mention_faqs") || JSON.stringify([
+  ["How can I purchase a hosting plan?","Choose a plan on this page and click its purchase button. You’ll be taken to our Discord server, where our team can help you complete your purchase."],
+  ["Where do I contact support?","Join our Discord server and reach out to the team there."],
+  ["What hosting services does Mention.hosting offer?","This site lists Minecraft hosting, Discord bot hosting, VPS hosting, and web hosting. Ask on Discord for the latest availability."],
+  ["How do I choose the right hosting plan?","Start with what you’re running and how many people will use it, then compare the plan details. If you’re unsure, ask our community or team on Discord."],
+  ["Are there any additional taxes?","Applicable taxes may vary depending on your location. The tax details will be confirmed with you before purchase."],
+  ["How long does server setup take?","Setup time depends on the service and plan. Ask our team on Discord for an estimate before you buy."],
+  ["Can I upgrade my hosting plan?","Contact our team on Discord to ask about changing plans, so they can tell you what’s possible for your service."],
+  ["How do I join the Mention.hosting Discord?","Use any Join Our Discord button on this page. It opens our server invite in a new tab."]
+]));
+
 let REVIEWS = JSON.parse(localStorage.getItem("mention_reviews") || JSON.stringify([
   {name: "Rahul S.", rating: 5, text: "AMD EPYC cloud plans are insanely fast and cheap. Setup on Discord was super smooth!"},
   {name: "Alex K.", rating: 5, text: "Best Minecraft hosting provider. 24/7 uptime and great support."}
@@ -312,29 +355,30 @@ document.querySelectorAll("#navDiscord, #heroDiscord, #whyDiscord, #faqDiscord, 
 
 const P={bolt:"M13 2 3 14h9l-1 8 10-12h-9z",shield:"M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z",coin:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9 9.500c0-1 1.300-1.800 3-1.800s3 .8 3 1.800-1.300 1.700-3 2.300-3 1.300-3 2.300 1.300 1.800 3 1.800 3-.8 3-1.800M12 6v1.700M12 16.300V18",rocket:"M5 15c-1.500 1.300-2 5-2 5s3.700-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-5 1zM9 12H4s.5-3 2-4c1.500-1 5 0 5 0M12 15v5s3-.5 4-2c1-1.500 0-5 0-5",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",sliders:"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",layers:"M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800",check:"M20 6 9 17l-5-5",down:"m6 9 6 6 6-6"};
 const ic=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
-const cats=[["AMD EPYC Cloud",[]],["Classic Minecraft",[]],["Domain Registration",[]],["Discord Bot Hosting",[]],["VPS Hosting",[]],["Web Hosting",[]]];
+
 let tab=0;
 const tabs=document.getElementById("tabs"),pg=document.getElementById("pgrid");
-tabs.innerHTML=cats.map((c,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==0}">${c[0]}</button>`).join("");
 const psp=document.getElementById("pspec");
-const EPYC_INC=["Processor: AMD EPYC 7C13","DDoS Protection","98.765% Uptime Target","24/7 Support"];
-const CLASSIC_INC=["Processor: Intel Xeon","OVH DDoS Protection","Ultra Fast Network","24/7 Uptime","Singapore And India Nodes","Full Panel Access"];
+
+function renderTabsAndFooter(){
+  tabs.innerHTML=CATEGORIES.map((c,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==tab}">${c.name}</button>`).join("");
+  document.getElementById("footerHostingLinks").innerHTML=CATEGORIES.map((c,i)=>`<li><a href="#plans" data-tab="${i}">${c.name}</a></li>`).join("");
+}
 
 function plans(){
+  if(tab>=CATEGORIES.length) tab=0;
+  renderTabsAndFooter();
   psp.innerHTML="";
-  if(tab==0){
+  const cat=CATEGORIES[tab];
+  if(!cat) return;
+
+  if(cat.type==="plans"){
     pg.className="grid5";
-    pg.innerHTML=EPYC_MC.map((m,i)=>`<article class="plan glass${m[5]?" pop":""}" style="animation-delay:${i*.07}s">${m[5]?'<div class="badge">'+m[5]+'</div>':""}<h3>${m[0]} Plan</h3><div style="color:var(--mute);font-size:14px">AMD EPYC Budget Cloud</div><div class="price">${m[4]}</div><ul class="spec"><li><span>CPU</span><span>${m[1]}</span></li><li><span>RAM</span><span>${m[2]}</span></li><li><span>Storage</span><span>${m[3]}</span></li></ul><a class="btn pri sm" href="${D}" target="_blank" rel="noopener">Purchase Now</a></article>`).join("");
-    psp.innerHTML=`<div class="glass sp"><h3>Server Specs & Features (AMD EPYC Cloud)</h3><ul class="feat spl">${EPYC_INC.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul></div>`;
-    return;
-  }
-  if(tab==1){
-    pg.className="grid5";
-    pg.innerHTML=CLASSIC_MC.map((m,i)=>`<article class="plan glass${m[5]?" pop":""}" style="animation-delay:${i*.07}s">${m[5]?'<div class="badge">'+m[5]+'</div>':""}<h3>${m[0]} Plan</h3><div style="color:var(--mute);font-size:14px">Classic Minecraft Hosting</div><div class="price">${m[4]}</div><ul class="spec"><li><span>CPU</span><span>${m[1]}</span></li><li><span>RAM</span><span>${m[2]}</span></li><li><span>Storage</span><span>${m[3]}</span></li></ul><a class="btn pri sm" href="${D}" target="_blank" rel="noopener">Purchase Now</a></article>`).join("");
-    psp.innerHTML=`<div class="glass sp"><h3>Specification & Features (Classic)</h3><ul class="feat spl">${CLASSIC_INC.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul></div>`;
-    return;
-  }
-  if(tab==2){
+    pg.innerHTML=cat.plans.map((m,i)=>`<article class="plan glass${m[5]?" pop":""}" style="animation-delay:${i*.07}s">${m[5]?'<div class="badge">'+m[5]+'</div>':""}<h3>${m[0]} Plan</h3><div style="color:var(--mute);font-size:14px">${cat.name}</div><div class="price">${m[4]}</div><ul class="spec"><li><span>CPU</span><span>${m[1]}</span></li><li><span>RAM</span><span>${m[2]}</span></li><li><span>Storage</span><span>${m[3]}</span></li></ul><a class="btn pri sm" href="${D}" target="_blank" rel="noopener">Purchase Now</a></article>`).join("");
+    if(cat.specs && cat.specs.length){
+      psp.innerHTML=`<div class="glass sp"><h3>Server Specs & Features (${cat.name})</h3><ul class="feat spl">${cat.specs.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul></div>`;
+    }
+  } else if(cat.type==="domains"){
     pg.className="";
     pg.innerHTML=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px">
       <div class="glass" style="padding:26px">
@@ -351,23 +395,28 @@ function plans(){
       </div>
     </div>`;
     psp.innerHTML=`<div class="glass sp" style="margin-top:22px"><h3>Domain Registration Features</h3><ul class="feat spl">${DOMAINS_DATA.features.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul><p style="margin-top:14px;text-align:center"><a class="btn pri" href="${D}" target="_blank" rel="noopener">Register Domain on Discord</a></p></div>`;
-    return;
+  } else {
+    pg.className="";
+    pg.innerHTML=`<div class="glass sp" style="text-align:center;padding:56px 24px;margin:0"><div class="chip" style="margin-bottom:18px">Coming soon</div><h3 style="font-size:clamp(24px,3.5vw,34px);margin-bottom:10px">${cat.name} is coming soon</h3><p style="max-width:460px;margin:0 auto 26px">We’re preparing these plans. Join our Discord to hear when they launch.</p><a class="btn pri" href="${D}" target="_blank" rel="noopener">Join Our Discord</a></div>`;
   }
-  pg.className="";
-  pg.innerHTML=`<div class="glass sp" style="text-align:center;padding:56px 24px;margin:0"><div class="chip" style="margin-bottom:18px">Coming soon</div><h3 style="font-size:clamp(24px,3.5vw,34px);margin-bottom:10px">${cats[tab][0]} is coming soon</h3><p style="max-width:460px;margin:0 auto 26px">We’re preparing these plans. Join our Discord to hear when they launch.</p><a class="btn pri" href="${D}" target="_blank" rel="noopener">Join Our Discord</a></div>`;
 }
 
-function setTab(i){tab=i;tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));plans()}
-tabs.onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.i)};
-document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>setTab(+a.dataset.tab)));
+tabs.onclick=e=>{const b=e.target.closest("button");if(b){tab=+b.dataset.i;plans()}};
+document.addEventListener("click",e=>{
+  const a=e.target.closest("[data-tab]");
+  if(a){tab=+a.dataset.tab;plans()}
+});
 plans();
 
 const F=[["bolt","High Performance","Hosting set up to keep your projects responsive."],["shield","Reliable Infrastructure","A stable foundation for servers that need to stay online."],["coin","Affordable Pricing","Clear plans aimed at communities and small teams."],["rocket","Fast Deployment","Get from purchase to a running project quickly."],["chat","Friendly Support","Real people ready to help in our Discord."],["sliders","Easy Management","Simple controls so you spend time building, not configuring."],["layers","Flexible Hosting Solutions","Minecraft, bots, VPS, and web hosting under one brand."],["users","Community Support","Learn from and share with other server owners."]];
 document.getElementById("fgrid").innerHTML=F.map(f=>`<div class="fc glass rv"><div class="ic">${ic(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
 const W=[["Simple and transparent pricing","Base price, tax, and total shown separately."],["Hosting solutions for different needs","From game servers to bots and websites."],["A helpful community","Ask questions and share ideas on Discord."],["Easy purchasing through Discord","Pick a plan and finish with our team."],["Customer-focused support","We’re here to help you get set up."]];
 document.getElementById("wl").innerHTML=W.map(w=>`<div class="wi glass rv"><div style="color:var(--cyan)">${ic("check")}</div><div><strong>${w[0]}</strong><span>${w[1]}</span></div></div>`).join("");
-const Q=[["How can I purchase a hosting plan?","Choose a plan on this page and click its purchase button. You’ll be taken to our Discord server, where our team can help you complete your purchase."],["Where do I contact support?","Join our Discord server and reach out to the team there."],["What hosting services does Mention.hosting offer?","This site lists Minecraft hosting, Discord bot hosting, VPS hosting, and web hosting. Ask on Discord for the latest availability."],["How do I choose the right hosting plan?","Start with what you’re running and how many people will use it, then compare the plan details. If you’re unsure, ask our community or team on Discord."],["Are there any additional taxes?","Applicable taxes may vary depending on your location. The tax details will be confirmed with you before purchase."],["How long does server setup take?","Setup time depends on the service and plan. Ask our team on Discord for an estimate before you buy."],["Can I upgrade my hosting plan?","Contact our team on Discord to ask about changing plans, so they can tell you what’s possible for your service."],["How do I join the Mention.hosting Discord?","Use any Join Our Discord button on this page. It opens our server invite in a new tab."]];
-document.getElementById("faqs").innerHTML=Q.map((q,i)=>`<div class="q glass rv"><button class="qb" id="qb${i}" aria-expanded="false" aria-controls="qa${i}"><span>${q[0]}</span>${ic("down")}</button><div class="qa" id="qa${i}" role="region" aria-labelledby="qb${i}"><div><p>${q[1]}</p></div></div></div>`).join("");
+
+const renderFaqs=()=>{
+  document.getElementById("faqs").innerHTML=FAQS_DATA.map((q,i)=>`<div class="q glass rv"><button class="qb" id="qb${i}" aria-expanded="false" aria-controls="qa${i}"><span>${q[0]}</span>${ic("down")}</button><div class="qa" id="qa${i}" role="region" aria-labelledby="qb${i}"><div><p>${q[1]}</p></div></div></div>`).join("");
+};
+renderFaqs();
 document.getElementById("faqs").onclick=e=>{const b=e.target.closest(".qb");if(b)b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!="true")};
 
 // Reviews rendering
@@ -454,36 +503,82 @@ function renderAdminTab(t){
         <div><label style="display:block;margin-bottom:6px;font-weight:500">Hero Description</label><textarea id="cfgHeroDesc" style="width:100%;padding:12px;background:rgba(5,9,18,.8);border:1px solid var(--line);border-radius:10px;color:#fff;min-height:90px">${siteConfig.heroText}</textarea></div>
         <div><label style="display:block;margin-bottom:6px;font-weight:500">Discord Invite URL</label><input type="text" id="cfgDiscord" value="${siteConfig.discordUrl}" style="width:100%;padding:12px;background:rgba(5,9,18,.8);border:1px solid var(--line);border-radius:10px;color:#fff"></div>
       </div>`;
-  } else if(t=="epyc" || t=="classic"){
-    const list=t=="epyc"?EPYC_MC:CLASSIC_MC;
+  } else if(t=="categories"){
     adminContent.innerHTML=`
-      <div style="display:grid;gap:16px">
-        <p style="color:var(--mute)">Manage plans for ${t=="epyc"?"AMD EPYC Cloud":"Classic Minecraft"}.</p>
-        <div id="planRows" style="display:grid;gap:14px">
-          ${list.map((m,i)=>`
-            <div class="glass" style="padding:16px;display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr auto;gap:10px;align-items:center" data-plan-idx="${i}">
-              <input type="text" class="p-name" value="${m[0]}" placeholder="Name" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:8px;border-radius:8px;color:#fff">
-              <input type="text" class="p-cpu" value="${m[1]}" placeholder="CPU" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:8px;border-radius:8px;color:#fff">
-              <input type="text" class="p-ram" value="${m[2]}" placeholder="RAM" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:8px;border-radius:8px;color:#fff">
-              <input type="text" class="p-stor" value="${m[3]}" placeholder="Storage" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:8px;border-radius:8px;color:#fff">
-              <input type="text" class="p-price" value="${m[4]}" placeholder="Price" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:8px;border-radius:8px;color:#fff">
-              <button type="button" class="btn sm rm-plan" style="background:#ef4444;border-color:#ef4444;padding:8px 12px">Del</button>
+      <div style="display:grid;gap:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:18px;color:var(--cyan)">All Service Categories / Pages</h3>
+          <button type="button" class="btn sm" id="addCatBtn" style="width:auto">+ Create Category</button>
+        </div>
+        <div id="catList" style="display:grid;gap:16px">
+          ${CATEGORIES.map((cat,ci)=>`
+            <div class="glass" style="padding:18px" data-cat-idx="${ci}">
+              <div style="display:flex;gap:10px;align-items:center;margin-bottom:12px">
+                <input type="text" class="cat-name" value="${cat.name}" style="flex:1;padding:10px;background:rgba(5,9,18,.8);border:1px solid var(--line);border-radius:8px;color:#fff;font-weight:700">
+                <select class="cat-type" style="padding:10px;background:rgba(5,9,18,.8);border:1px solid var(--line);border-radius:8px;color:#fff">
+                  <option value="plans" ${cat.type=="plans"?"selected":""}>Pricing Plans</option>
+                  <option value="domains" ${cat.type=="domains"?"selected":""}>Domain Registration</option>
+                  <option value="coming" ${cat.type=="coming"?"selected":""}>Coming Soon</option>
+                </select>
+                <button type="button" class="btn sm rm-cat" style="background:#ef4444;border-color:#ef4444;width:auto">Delete Category</button>
+              </div>
+              ${cat.type=="plans"?`
+                <div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:12px">
+                  <div style="font-size:14px;color:var(--mute);margin-bottom:8px">Plans in this category:</div>
+                  <div class="plans-container" style="display:grid;gap:8px" data-cat-idx="${ci}">
+                    ${(cat.plans||[]).map((m,pi)=>`
+                      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr auto;gap:6px;align-items:center" data-plan-idx="${pi}">
+                        <input type="text" class="p-name" value="${m[0]}" placeholder="Name" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:6px;border-radius:6px;color:#fff;font-size:13px">
+                        <input type="text" class="p-cpu" value="${m[1]}" placeholder="CPU" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:6px;border-radius:6px;color:#fff;font-size:13px">
+                        <input type="text" class="p-ram" value="${m[2]}" placeholder="RAM" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:6px;border-radius:6px;color:#fff;font-size:13px">
+                        <input type="text" class="p-stor" value="${m[3]}" placeholder="Storage" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:6px;border-radius:6px;color:#fff;font-size:13px">
+                        <input type="text" class="p-price" value="${m[4]}" placeholder="Price" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:6px;border-radius:6px;color:#fff;font-size:13px">
+                        <button type="button" class="btn sm rm-plan-row" style="background:#ef4444;border-color:#ef4444;padding:6px 10px;font-size:12px">X</button>
+                      </div>
+                    `).join("")}
+                  </div>
+                  <button type="button" class="btn sm add-plan-row" style="margin-top:8px;width:auto">+ Add Plan to Category</button>
+                </div>
+              `:""}
             </div>
           `).join("")}
         </div>
-        <button type="button" class="btn" id="addPlanBtn" style="justify-self:start">+ Add Plan</button>
       </div>`;
-    document.getElementById("addPlanBtn").onclick=()=>{
-      list.push(["New Plan","100%","4 GB","20 GB","₹199 /month"]);
-      renderAdminTab(t);
+
+    document.getElementById("addCatBtn").onclick=()=>{
+      CATEGORIES.push({name: "New Category", type: "plans", plans: [["Basic","100%","2 GB","10 GB NVMe","₹99 /month"]], specs: ["24/7 Support"]});
+      renderAdminTab("categories");
     };
-    document.querySelectorAll(".rm-plan").forEach(btn=>{
+
+    document.querySelectorAll(".rm-cat").forEach(btn=>{
       btn.onclick=e=>{
-        const idx=+e.target.closest("[data-plan-idx]").dataset.planIdx;
-        list.splice(idx,1);
-        renderAdminTab(t);
+        const ci=+e.target.closest("[data-cat-idx]").dataset.catIdx;
+        CATEGORIES.splice(ci,1);
+        renderAdminTab("categories");
       };
     });
+
+    document.querySelectorAll(".add-plan-row").forEach(btn=>{
+      btn.onclick=e=>{
+        const catCard=e.target.closest("[data-cat-idx]");
+        const ci=+catCard.dataset.catIdx;
+        if(!CATEGORIES[ci].plans) CATEGORIES[ci].plans=[];
+        CATEGORIES[ci].plans.push(["New Plan","100%","4 GB","20 GB","₹199 /month"]);
+        renderAdminTab("categories");
+      };
+    });
+
+    document.querySelectorAll(".rm-plan-row").forEach(btn=>{
+      btn.onclick=e=>{
+        const planRow=e.target.closest("[data-plan-idx]");
+        const catCard=e.target.closest("[data-cat-idx]");
+        const ci=+catCard.dataset.catIdx;
+        const pi=+planRow.dataset.planIdx;
+        CATEGORIES[ci].plans.splice(pi,1);
+        renderAdminTab("categories");
+      };
+    });
+
   } else if(t=="domains"){
     adminContent.innerHTML=`
       <div style="display:grid;gap:16px">
@@ -496,13 +591,36 @@ function renderAdminTab(t){
               <button type="button" class="btn sm rm-dp" style="background:#ef4444;border-color:#ef4444;padding:8px 12px">Del</button>
             </div>`).join("")}
         </div>
-        <button type="button" class="btn sm" id="addPopDom">+ Add Popular Domain</button>
+        <button type="button" class="btn sm" id="addPopDom" style="width:auto">+ Add Domain</button>
       </div>`;
     document.getElementById("addPopDom").onclick=()=>{DOMAINS_DATA.popular.push(["site", "From ₹399/year"]); renderAdminTab("domains");};
     document.querySelectorAll(".rm-dp").forEach(b=>b.onclick=e=>{
       const i=+e.target.closest("[data-dpop]").dataset.dpop;
       DOMAINS_DATA.popular.splice(i,1);
       renderAdminTab("domains");
+    });
+  } else if(t=="faqs"){
+    adminContent.innerHTML=`
+      <div style="display:grid;gap:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="font-size:18px;color:var(--cyan)">Manage FAQs</h3>
+          <button type="button" class="btn sm" id="addFaqBtn" style="width:auto">+ Add FAQ</button>
+        </div>
+        <div id="faqList" style="display:grid;gap:14px">
+          ${FAQS_DATA.map((faq,i)=>`
+            <div class="glass" style="padding:16px;display:grid;gap:10px" data-faq-idx="${i}">
+              <input type="text" class="faq-q" value="${faq[0]}" placeholder="Question" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:10px;border-radius:8px;color:#fff;font-weight:600">
+              <textarea class="faq-a" placeholder="Answer" style="background:rgba(5,9,18,.8);border:1px solid var(--line);padding:10px;border-radius:8px;color:#fff;min-height:60px">${faq[1]}</textarea>
+              <button type="button" class="btn sm rm-faq" style="background:#ef4444;border-color:#ef4444;justify-self:start;width:auto">Delete FAQ</button>
+            </div>
+          `).join("")}
+        </div>
+      </div>`;
+    document.getElementById("addFaqBtn").onclick=()=>{FAQS_DATA.push(["New Question?", "Answer here."]); renderAdminTab("faqs");};
+    document.querySelectorAll(".rm-faq").forEach(b=>b.onclick=e=>{
+      const i=+e.target.closest("[data-faq-idx]").dataset.faqIdx;
+      FAQS_DATA.splice(i,1);
+      renderAdminTab("faqs");
     });
   } else if(t=="reviews"){
     adminContent.innerHTML=`
@@ -530,22 +648,33 @@ saveAdmin.onclick=()=>{
     siteConfig.discordUrl=document.getElementById("cfgDiscord").value;
     localStorage.setItem("mention_site_config",JSON.stringify(siteConfig));
     location.reload();
-  } else if(currentAdminTab=="epyc" || currentAdminTab=="classic"){
-    const list=currentAdminTab=="epyc"?EPYC_MC:CLASSIC_MC;
-    const rows=document.querySelectorAll("#planRows > div");
-    rows.forEach((row,i)=>{
-      const name=row.querySelector(".p-name").value;
-      const cpu=row.querySelector(".p-cpu").value;
-      const ram=row.querySelector(".p-ram").value;
-      const stor=row.querySelector(".p-stor").value;
-      const price=row.querySelector(".p-price").value;
-      const badge=list[i]?.[5]||"";
-      list[i]=[name,cpu,ram,stor,price,badge];
+  } else if(currentAdminTab=="categories"){
+    const catCards=document.querySelectorAll("#catList > div");
+    catCards.forEach((card,ci)=>{
+      const name=card.querySelector(".cat-name").value;
+      const type=card.querySelector(".cat-type").value;
+      CATEGORIES[ci].name=name;
+      CATEGORIES[ci].type=type;
+      if(type=="plans"){
+        const planRows=card.querySelectorAll(".plans-container > div");
+        const newPlans=[];
+        planRows.forEach(row=>{
+          newPlans.push([
+            row.querySelector(".p-name").value,
+            row.querySelector(".p-cpu").value,
+            row.querySelector(".p-ram").value,
+            row.querySelector(".p-stor").value,
+            row.querySelector(".p-price").value,
+            CATEGORIES[ci].plans?.[newPlans.length]?.[5] || ""
+          ]);
+        });
+        CATEGORIES[ci].plans=newPlans;
+      }
     });
-    localStorage.setItem(currentAdminTab=="epyc"?"mention_epyc_mc":"mention_classic_mc",JSON.stringify(list));
+    localStorage.setItem("mention_categories",JSON.stringify(CATEGORIES));
     plans();
     adminModal.style.display="none";
-    alert("Plans saved successfully!");
+    alert("Categories & plans saved successfully!");
   } else if(currentAdminTab=="domains"){
     const rows=document.querySelectorAll("#domPop > div");
     const newPop=[];
@@ -557,6 +686,17 @@ saveAdmin.onclick=()=>{
     plans();
     adminModal.style.display="none";
     alert("Domains saved successfully!");
+  } else if(currentAdminTab=="faqs"){
+    const faqCards=document.querySelectorAll("#faqList > div");
+    const newFaqs=[];
+    faqCards.forEach(card=>{
+      newFaqs.push([card.querySelector(".faq-q").value, card.querySelector(".faq-a").value]);
+    });
+    FAQS_DATA=newFaqs;
+    localStorage.setItem("mention_faqs",JSON.stringify(FAQS_DATA));
+    renderFaqs();
+    adminModal.style.display="none";
+    alert("FAQs updated successfully!");
   } else if(currentAdminTab=="reviews"){
     localStorage.setItem("mention_reviews",JSON.stringify(REVIEWS));
     renderReviews();
