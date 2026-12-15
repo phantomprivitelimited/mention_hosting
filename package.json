@@ -1,0 +1,16 @@
+{
+  "name": "mention-hosting",
+  "version": "1.0.0",
+  "description": "Hosting That Moves at Your Speed",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "echo 'No build step required'",
+    "lint": "echo 'ok'"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

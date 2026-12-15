@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mention.hosting – Hosting That Moves at Your Speed</title>
+<meta name="claude:search" content="Marketing site for Mention.hosting, a hosting brand offering Minecraft, Discord bot, VPS and web hosting. Visitors compare plan cards and are sent to the brand’s Discord server to purchase. Dark navy and electric blue futuristic design with glass cards, glowing borders, particles and an FAQ. Similar to a modern game-server or VPS provider landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Mention.hosting offers Minecraft, Discord bot, VPS and web hosting. Explore plans and purchase through our Discord community.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 48 48%27%3E%3Ccircle cx=%2724%27 cy=%2724%27 r=%2722%27 fill=%27%23050912%27/%3E%3Ctext x=%2724%27 y=%2734%27 font-size=%2730%27 text-anchor=%27middle%27 fill=%27%234d8dff%27 font-family=%27Arial%27 font-weight=%27700%27%3E@%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#050912">
+<meta property="og:title" content="Mention.hosting – Hosting That Moves at Your Speed">
+<meta property="og:description" content="Powerful, reliable, and affordable hosting solutions built for your next big idea.">
+<meta property="og:type" content="website">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050912;--navy:#0a1330;--blue:#2f6bff;--neon:#4d8dff;--cyan:#22d3ee;--text:#e8eefc;--mute:#93a3c7;--line:rgba(77,141,255,.28);--glass:rgba(14,26,62,.55);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px;height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.1;margin:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+section{padding:96px 0;position:relative}
+.sec-h{max-width:640px;margin-bottom:44px}
+.sec-h h2{font-size:clamp(30px,4.5vw,46px);margin-bottom:12px}
+.sec-h p{color:var(--mute);margin:0}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:14px;font:700 15px "Space Grotesk",sans-serif;border:1px solid var(--neon);cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s;color:#fff;background:transparent}
+.btn.pri{background:linear-gradient(135deg,var(--blue),#1a46d6);box-shadow:0 0 24px rgba(47,107,255,.5)}
+.btn:hover{transform:translateY(-3px);box-shadow:0 0 34px rgba(77,141,255,.7)}
+.btn.sm{padding:11px 18px;width:100%;justify-content:center}
+svg.i{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+/* loader */
+#loader{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader svg{width:84px;height:84px;animation:spin 1.6s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
+nav.sc{background:rgba(5,9,18,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
+.nv{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:20px}
+.logo svg{width:34px;height:34px;filter:drop-shadow(0 0 8px var(--neon))}
+.logo b{color:var(--neon)}
+.links{display:flex;gap:6px;align-items:center}
+.links a{padding:8px 14px;border-radius:10px;color:var(--mute);font-size:15px;transition:color .25s,text-shadow .25s,background .25s}
+.links a:hover{color:#fff;text-shadow:0 0 14px var(--neon);background:rgba(77,141,255,.12)}
+.links a.dc{border:1px solid var(--line);color:#fff}
+#burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;position:relative}
+#burger span{position:absolute;left:10px;right:10px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s,top .3s}
+#burger span:nth-child(1){top:14px}#burger span:nth-child(2){top:21px}#burger span:nth-child(3){top:28px}
+#burger.open span:nth-child(1){top:21px;transform:rotate(45deg)}
+#burger.open span:nth-child(2){opacity:0}
+#burger.open span:nth-child(3){top:21px;transform:rotate(-45deg)}
+/* hero */
+#home{min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px}
+#pc{position:absolute;inset:0;width:100%;height:100%}
+.glow{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:float 14s ease-in-out infinite}
+.g1{width:520px;height:520px;background:#1d4ed8;top:-120px;left:-120px}
+.g2{width:440px;height:440px;background:#0891b2;bottom:-140px;right:-100px;animation-delay:-6s;opacity:.35}
+@keyframes float{50%{transform:translate(50px,40px) scale(1.12)}}
+.beam{position:absolute;top:-20%;width:2px;height:140%;background:linear-gradient(transparent,var(--cyan),transparent);opacity:.28;transform:rotate(18deg);animation:beam 9s linear infinite}
+@keyframes beam{from{transform:translateX(-30vw) rotate(18deg)}to{transform:translateX(110vw) rotate(18deg)}}
+.hero{position:relative;z-index:2;max-width:760px}
+.hero h1{font-size:clamp(42px,8vw,84px);letter-spacing:-.03em;background:linear-gradient(120deg,#fff 30%,var(--neon) 70%,var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:22px}
+.hero p{font-size:clamp(17px,2vw,20px);color:var(--mute);max-width:600px;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.hero h1,.hero p,.cta{opacity:0;transform:translateY(26px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.hero p{animation-delay:.2s}.cta{animation-delay:.4s}
+@keyframes up{to{opacity:1;transform:none}}
+.chip{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border:1px solid var(--line);border-radius:99px;color:var(--cyan);font-size:14px;margin-bottom:22px;background:var(--glass)}
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+/* plans */
+.tabs,.bill{display:inline-flex;gap:6px;padding:6px;border-radius:16px;flex-wrap:wrap}
+.tabs button,.bill button{background:none;border:0;color:var(--mute);padding:10px 18px;border-radius:11px;font:500 15px Inter,sans-serif;cursor:pointer;transition:all .25s}
+.tabs button:hover,.bill button:hover{color:#fff}
+.tabs button[aria-selected=true],.bill button[aria-pressed=true]{background:var(--blue);color:#fff;box-shadow:0 0 18px rgba(47,107,255,.6)}
+.bar{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.plan{padding:30px 26px;position:relative;display:flex;flex-direction:column;transition:transform .35s,box-shadow .35s,border-color .35s;animation:up .6s both}
+.plan:hover{transform:translateY(-10px);border-color:var(--neon);box-shadow:0 0 36px rgba(47,107,255,.4)}
+.plan.pop{border-color:var(--neon);box-shadow:0 0 30px rgba(47,107,255,.35)}
+.badge{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--blue),var(--cyan));padding:4px 14px;border-radius:99px;font:700 13px "Space Grotesk",sans-serif;color:#03101f;white-space:nowrap}
+.plan h3{font-size:22px}
+.price{font:700 40px "Space Grotesk",sans-serif;margin:14px 0 4px;color:#fff}
+.price small{font:400 15px Inter,sans-serif;color:var(--mute)}
+.ph{color:var(--cyan)}
+.spec{list-style:none;padding:18px 0;margin:14px 0;border-block:1px solid var(--line);display:grid;gap:8px;font-size:15px}
+.spec li{display:flex;justify-content:space-between;color:var(--mute)}
+.spec li span:last-child{color:var(--text)}
+.feat{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;font-size:15px;flex:1}
+.feat li{display:flex;gap:10px;align-items:center;color:var(--mute)}
+.feat svg{width:18px;height:18px;color:var(--cyan)}
+.note{margin-top:26px;color:var(--mute);font-size:14px}
+.grid5{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.grid5 .plan{padding:28px 18px}.grid5 .price{font-size:34px}
+.spec li{gap:8px;flex-wrap:wrap}
+.sp{padding:26px;margin-top:26px}.sp h3{font-size:18px}.sp p{margin:14px 0 0;color:var(--mute);font-size:14px}
+.spl{grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:16px 0 0}
+.rvw{display:grid;grid-template-columns:1fr 2fr;gap:22px;margin-bottom:22px}.rsum{padding:28px;text-align:center;align-self:start}.rlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rc{padding:20px}.rc p{margin:8px 0;color:var(--mute);font-size:15px}.stars{color:var(--cyan);letter-spacing:2px;font-size:18px}
+.rform{padding:28px;display:grid;gap:14px;max-width:640px;margin:0 auto}.rform h3{font-size:20px}.rform input,.rform textarea{width:100%;background:rgba(5,9,18,.6);border:1px solid var(--line);border-radius:12px;color:var(--text);font:400 15px Inter,sans-serif;padding:12px 14px}.rform textarea{min-height:100px;resize:vertical}
+.rs{display:flex;gap:4px}.rs button{background:none;border:0;font-size:28px;color:var(--mute);cursor:pointer;padding:2px 4px;transition:transform .2s,color .2s}.rs button:hover{transform:scale(1.2)}.rs button.on{color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
+#rst{margin:0;color:var(--mute);font-size:14px;min-height:1.4em}
+@media(max-width:820px){.rvw{grid-template-columns:1fr}}
+/* features */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.fc{padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.fc:hover{transform:translateY(-6px);border-color:var(--cyan);box-shadow:0 0 26px rgba(34,211,238,.22)}
+.ic{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:rgba(47,107,255,.18);color:var(--cyan);margin-bottom:16px;transition:transform .4s}
+.fc:hover .ic{transform:rotate(-8deg) scale(1.1)}
+.fc h3{font-size:18px;margin-bottom:6px}.fc p{margin:0;color:var(--mute);font-size:15px}
+/* why */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.why h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px}
+.wl{display:grid;gap:14px}
+.wi{display:flex;gap:16px;padding:18px 20px;transition:transform .3s,border-color .3s}
+.wi:hover{transform:translateX(8px);border-color:var(--neon)}
+.wi strong{display:block;font-family:"Space Grotesk",sans-serif}.wi span{color:var(--mute);font-size:15px}
+/* tax */
+.tax{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.tax .glass{padding:30px}
+.rows{display:grid;gap:0}
+.rows div{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px dashed var(--line)}
+.rows div:last-child{border:0;font:700 20px "Space Grotesk",sans-serif}
+.tax p{color:var(--mute);margin:0 0 12px}
+/* about + stats */
+.about{text-align:center;max-width:760px;margin:0 auto}
+.about h2{font-size:clamp(32px,5vw,52px);margin-bottom:18px}.about p{color:var(--mute);font-size:18px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:52px}
+.st{padding:28px 18px;text-align:center}
+.st b{display:block;font:700 clamp(28px,4vw,40px) "Space Grotesk",sans-serif;color:var(--neon);text-shadow:0 0 22px rgba(77,141,255,.6)}
+.st span{color:var(--mute);font-size:15px}
+/* faq */
+.faq{max-width:780px;margin:0 auto;display:grid;gap:12px}
+.q{border-radius:16px;overflow:hidden;transition:border-color .3s}
+.q:has(.qb[aria-expanded=true]){border-color:var(--neon)}
+.qb{width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;background:none;border:0;color:var(--text);font:500 17px "Space Grotesk",sans-serif;text-align:left;padding:20px 22px;cursor:pointer}
+.qb svg{transition:transform .35s}.qb[aria-expanded=true] svg{transform:rotate(180deg)}
+.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+.qb[aria-expanded=true]+.qa{grid-template-rows:1fr}
+.qa>div{overflow:hidden}.qa p{margin:0;padding:0 22px 20px;color:var(--mute)}
+.mid{text-align:center;margin-top:38px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:64px 0 36px;background:linear-gradient(180deg,transparent,rgba(10,19,48,.8))}
+.fg{display:grid;grid-template-columns:1.6fr 1fr 1fr 1.2fr;gap:36px}
+footer h4{margin:0 0 14px;font:700 15px "Space Grotesk",sans-serif}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+footer li a,footer p{color:var(--mute);font-size:15px}footer li a:hover{color:#fff}
+.copy{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+/* responsive */
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr;max-width:460px;margin:auto}.why,.tax{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:820px){#burger{display:block}
+.links{position:fixed;top:0;right:0;bottom:0;width:min(78vw,320px);flex-direction:column;align-items:stretch;padding:96px 20px 20px;background:rgba(5,9,18,.97);border-left:1px solid var(--line);transform:translateX(105%);transition:transform .4s cubic-bezier(.2,.7,.2,1);z-index:-1}
+.links.open{transform:none}.links a{font-size:18px;padding:14px}}
+@media(max-width:560px){section{padding:72px 0}.grid4,.fg{grid-template-columns:1fr}.btn{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv,.hero h1,.hero p,.cta{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="loader" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none" stroke="#4d8dff" stroke-width="3" stroke-linecap="round"><circle cx="24" cy="24" r="19" stroke-dasharray="90 30"/><circle cx="24" cy="24" r="7" stroke="#22d3ee"/></svg></div>
+
+<nav id="nav"><div class="wrap nv">
+<a class="logo" href="#home" aria-label="Mention.hosting home"><svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22d3ee"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><path d="M33 33.5c-2.200 2.300-5.300 3.700-9 3.700-6.900 0-12.500-5.400-12.500-12.200S17.100 12.800 24 12.800 36.500 18.200 36.500 25v2.500c0 2.100-1.600 3.500-3.500 3.500s-3.500-1.400-3.500-3.500V25" stroke="url(#lg)" stroke-width="3.500"/><circle cx="24" cy="25" r="5" stroke="url(#lg)" stroke-width="3.500"/><path d="M5 40h9M34 40h9" stroke="#4d8dff" stroke-width="2.500"/></svg><span>Mention<b>.hosting</b></span></a>
+<button id="burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+<div class="links" id="links"><a href="#home">Home</a><a href="#plans">Hosting Plans</a><a href="#features">Features</a><a href="#about">About Us</a><a href="#faq">FAQ</a><a href="#reviews">Reviews</a><a class="dc" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Discord</a></div>
+</div></nav>
+
+<header id="home"><canvas id="pc" aria-hidden="true"></canvas><div class="glow g1"></div><div class="glow g2"></div><div class="beam" style="left:0"></div><div class="beam" style="left:-25vw;animation-delay:-4s"></div>
+<div class="wrap"><div class="hero">
+<div class="chip"><svg class="i" viewBox="0 0 24 24" style="width:16px;height:16px"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></svg>Minecraft · Discord bots · VPS · Web</div>
+<h1>Hosting That Moves at Your Speed.</h1>
+<p>Powerful, reliable, and affordable hosting solutions built for your next big idea. Experience performance without limits with Mention.hosting.</p>
+<div class="cta"><a class="btn pri" href="#plans">Explore Hosting Plans</a><a class="btn" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Join Our Discord</a></div>
+</div></div></header>
+
+<section id="plans"><div class="wrap">
+<div class="sec-h rv"><h2>Hosting Plans</h2><p>Pick a category, compare plans, then finish your purchase with our team on Discord. Minecraft plans show real pricing. Discord Bot, VPS and Web Hosting are coming soon.</p></div>
+<div class="bar rv"><div class="tabs glass" role="tablist" id="tabs"></div><div class="bill glass" id="bill"><button data-p="month" aria-pressed="true">Monthly</button><button data-p="quarter" aria-pressed="false">Quarterly</button><button data-p="year" aria-pressed="false">Yearly</button></div></div>
+<div class="grid3" id="pgrid"></div>
+<div id="pspec"></div>
+<p class="note">Clicking a purchase button takes you to our Discord server. No payment is taken on this website. Discounts will appear here once real pricing is configured.</p>
+</div></section>
+
+<section id="features"><div class="wrap">
+<div class="sec-h rv"><h2>Built for people who run things online</h2><p>What you can expect from Mention.hosting. Descriptions are kept general until verified details are supplied.</p></div>
+<div class="grid4" id="fgrid"></div>
+</div></section>
+
+<section><div class="wrap why">
+<div class="rv"><h2>Everything You Need. Nothing You Don’t.</h2><p style="color:var(--mute);font-size:18px;margin:0 0 26px">No clutter, no hidden steps. Choose a plan, talk to us on Discord, and get your project online.</p><a class="btn pri" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Talk to us on Discord</a></div>
+<div class="wl" id="wl"></div>
+</div></section>
+
+<section id="pricing-info"><div class="wrap">
+<div class="sec-h rv"><h2>Pricing and tax, explained</h2><p>You’ll see the base price, the tax, and the estimated total separately.</p></div>
+<div class="tax">
+<div class="glass rv"><div class="rows"><div style="color:var(--mute);font-size:14px"><span>Example for a ₹25 plan</span></div><div><span>Base plan price</span><span>₹25</span></div><div><span>Tax</span><span>₹0</span></div><div><span>Estimated total</span><span>₹25</span></div></div></div>
+<div class="glass rv"><p>Applicable taxes may vary depending on your location, so the final amount can differ from the estimate shown here.</p><p>Tax information will be confirmed with you before you complete your purchase on Discord.</p><p style="margin:0">Questions about a price? Ask our team before you buy.</p></div>
+</div></div></section>
+
+<section style="padding:48px 0"><div class="wrap"><div class="glass rv" style="padding:34px 28px;text-align:center;max-width:760px;margin:0 auto"><div style="color:var(--cyan);display:flex;justify-content:center;margin-bottom:12px"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.800 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800l1 1.100L12 21.300l7.800-7.800 1-1.100a5.500 5.500 0 0 0 0-7.800z"/></svg></div><h2 style="font-size:clamp(24px,3.500vw,34px);margin-bottom:10px">Hosting that gives back</h2><p style="color:var(--mute);margin:0">10% to 20% of Mention.hosting’s website earnings go toward donations for cows and other animals.</p></div></div></section>
+
+<section id="about"><div class="wrap"><div class="about rv"><h2>Meet Mention.hosting</h2><p>Mention.hosting is built around making hosting accessible, straightforward, and reliable. Our goal is to provide hosting solutions that help communities, developers, creators, and server owners bring their projects online.</p></div>
+<div class="stats" id="stats">
+<div class="st glass rv"><b data-count="1200">1,200</b><span>Customers</span></div>
+<div class="st glass rv"><b>50–60</b><span>Active Servers</span></div>
+<div class="st glass rv"><b>24/7</b><span>Uptime</span></div>
+<div class="st glass rv"><b>24/7</b><span>Support</span></div>
+</div></div></section>
+
+<section id="reviews"><div class="wrap">
+<div class="sec-h rv"><h2>Customer reviews</h2><p>Feedback from Mention.hosting customers. Reviews posted in our Discord can be featured here.</p></div>
+<div class="rvw"><div class="glass rsum" id="rsum"></div><div class="rlist" id="rlist"></div></div>
+<form class="glass rform" id="rform" novalidate><h3>Write a review</h3><input id="rn" maxlength="40" placeholder="Your name" aria-label="Your name"><div class="rs" id="rs" role="group" aria-label="Star rating"></div><textarea id="rt" maxlength="400" placeholder="Tell us about your experience" aria-label="Your review"></textarea><button class="btn pri" type="submit">Post review on Discord</button><p id="rst" aria-live="polite"></p></form>
+</div></section>
+
+<section id="faq"><div class="wrap">
+<div class="sec-h rv" style="margin-inline:auto;text-align:center"><h2>Frequently asked questions</h2></div>
+<div class="faq" id="faqs"></div>
+<div class="mid"><a class="btn pri" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Still Have Questions? Join Our Discord</a></div>
+</div></section>
+
+<footer><div class="wrap"><div class="fg">
+<div><a class="logo" href="#home"><span>Mention<b>.hosting</b></span></a><p style="margin-top:12px">Accessible, straightforward hosting for communities, developers, creators, and server owners.</p></div>
+<div><h4>Quick links</h4><ul><li><a href="#home">Home</a></li><li><a href="#plans">Hosting Plans</a></li><li><a href="#features">Features</a></li><li><a href="#about">About Us</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+<div><h4>Hosting</h4><ul><li><a href="#plans" data-tab="0">Minecraft Hosting</a></li><li><a href="#plans" data-tab="1">Discord Bot Hosting</a></li><li><a href="#plans" data-tab="2">VPS Hosting</a></li><li><a href="#plans" data-tab="3">Web Hosting</a></li></ul></div>
+<div><h4>Community</h4><p style="margin:0 0 14px">Purchases and support happen on Discord.</p><a class="btn pri sm" href="https://discord.gg/vZYtTTZYrU" target="_blank" rel="noopener">Join the Mention.hosting Community</a></div>
+</div><div class="copy">© <span id="yr">2026</span> Mention.hosting. All rights reserved.</div></div></footer>
+
+<script>
+const D="https://discord.gg/vZYtTTZYrU";
+const P={bolt:"M13 2 3 14h9l-1 8 10-12h-9z",shield:"M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z",coin:"M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM9 9.500c0-1 1.300-1.800 3-1.800s3 .8 3 1.800-1.300 1.700-3 2.300-3 1.300-3 2.300 1.300 1.800 3 1.800 3-.8 3-1.800M12 6v1.700M12 16.300V18",rocket:"M5 15c-1.500 1.300-2 5-2 5s3.700-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-5c0 3-1 8-5 11a22 22 0 0 1-5 1zM9 12H4s.5-3 2-4c1.500-1 5 0 5 0M12 15v5s3-.5 4-2c1-1.500 0-5 0-5",chat:"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z",sliders:"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6",layers:"M12 2 2 7l10 5 10-5zM2 17l10 5 10-5M2 12l10 5 10-5",users:"M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM23 21v-2a4 4 0 0 0-3-3.900M16 3.100a4 4 0 0 1 0 7.800",check:"M20 6 9 17l-5-5",down:"m6 9 6 6 6-6"};
+const ic=(n,c="i")=>`<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const cats=[["Minecraft Hosting",["Starter","Plus","Pro"]],["Discord Bot Hosting",["Starter","Plus","Pro"]],["VPS Hosting",["Starter","Plus","Pro"]],["Web Hosting",["Starter","Plus","Pro"]]];
+const per={month:"/ month",quarter:"/ quarter",year:"/ year"};
+let tab=0,bp="month";
+const tabs=document.getElementById("tabs"),pg=document.getElementById("pgrid");
+tabs.innerHTML=cats.map((c,i)=>`<button role="tab" data-i="${i}" aria-selected="${i==0}">${c[0]}</button>`).join("");
+const psp=document.getElementById("pspec");
+const MC=[["Coal","50%","2GB","5GB","₹20"],["Stone","100%","4GB","10GB","₹35"],["Iron","150%","8GB","15GB","₹70"],["Redstone","200%","12GB","30GB","₹200"],["Diamond","250%","16GB","24GB","₹170"],["Emerald","350%","24GB","35GB","₹339"],["Netherite","600%","32GB","65GB","₹489"]];
+const INC=["Intel Xeon processors","OVH DDoS protection","Ultra-fast network","24/7 uptime","Nodes in Singapore, India, Brazil and Italy","Full panel access"];
+function plans(){psp.innerHTML="";pg.className="grid3";if(tab==0){pg.className="grid5";pg.innerHTML=MC.map((m,i)=>`<article class="plan glass${i==3?" pop":""}" style="animation-delay:${i*.07}s">${i==3?'<div class="badge">Popular Plan</div>':""}<h3>${m[0]} Plan</h3><div style="color:var(--mute);font-size:14px">Minecraft Hosting</div><div class="price">${/X/.test(m[4])?`<span class="ph">${m[4]}</span>`:m[4]} <small>/ month</small></div><ul class="spec"><li><span>CPU</span><span>${m[1]}</span></li><li><span>RAM</span><span>${m[2]}</span></li><li><span>Storage</span><span>${m[3]} NVMe SSD</span></li></ul><a class="btn pri sm" href="${D}" target="_blank" rel="noopener">Purchase Now</a></article>`).join("");psp.innerHTML=`<div class="glass sp"><h3>Included with every Minecraft plan</h3><ul class="feat spl">${INC.map(x=>`<li>${ic("check")}<span>${x}</span></li>`).join("")}</ul>${bp!="month"?"<p>Quarterly and yearly rates aren’t set yet, so prices shown are per month.</p>":""}</div>`;return}pg.className="";pg.innerHTML=`<div class="glass sp" style="text-align:center;padding:56px 24px;margin:0"><div class="chip" style="margin-bottom:18px">Coming soon</div><h3 style="font-size:clamp(24px,3.500vw,34px);margin-bottom:10px">${cats[tab][0]} is coming soon</h3><p style="max-width:460px;margin:0 auto 26px">We’re preparing these plans. Join our Discord to hear when they launch.</p><a class="btn pri" href="${D}" target="_blank" rel="noopener">Join Our Discord</a></div>`;return;pg.innerHTML=cats[tab][1].map((n,i)=>`<article class="plan glass${i==1?" pop":""}" style="animation-delay:${i*.08}s">${i==1?'<div class="badge">Popular Plan</div>':""}<h3>${n}</h3><div style="color:var(--mute);font-size:14px">${cats[tab][0]}</div><div class="price"><span class="ph">[PRICE]</span> <small>${per[bp]}</small></div><ul class="spec"><li><span>RAM</span><span class="ph">[RAM]</span></li><li><span>CPU</span><span class="ph">[CPU]</span></li><li><span>Storage</span><span class="ph">[STORAGE]</span></li><li><span>Bandwidth</span><span class="ph">[BANDWIDTH]</span></li><li><span>Support</span><span class="ph">[SUPPORT]</span></li></ul><ul class="feat"><li>${ic("check")}<span class="ph">[FEATURE 1]</span></li><li>${ic("check")}<span class="ph">[FEATURE 2]</span></li><li>${ic("check")}<span class="ph">[FEATURE 3]</span></li></ul><a class="btn pri sm" href="${D}" target="_blank" rel="noopener">Purchase Now</a></article>`).join("")}
+function setTab(i){tab=i;tabs.querySelectorAll("button").forEach(b=>b.setAttribute("aria-selected",b.dataset.i==i));plans()}
+tabs.onclick=e=>{const b=e.target.closest("button");if(b)setTab(+b.dataset.i)};
+document.getElementById("bill").onclick=e=>{const b=e.target.closest("button");if(!b)return;bp=b.dataset.p;e.currentTarget.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));plans()};
+document.querySelectorAll("[data-tab]").forEach(a=>a.addEventListener("click",()=>setTab(+a.dataset.tab)));
+plans();
+const F=[["bolt","High Performance","Hosting set up to keep your projects responsive."],["shield","Reliable Infrastructure","A stable foundation for servers that need to stay online."],["coin","Affordable Pricing","Clear plans aimed at communities and small teams."],["rocket","Fast Deployment","Get from purchase to a running project quickly."],["chat","Friendly Support","Real people ready to help in our Discord."],["sliders","Easy Management","Simple controls so you spend time building, not configuring."],["layers","Flexible Hosting Solutions","Minecraft, bots, VPS, and web hosting under one brand."],["users","Community Support","Learn from and share with other server owners."]];
+document.getElementById("fgrid").innerHTML=F.map(f=>`<div class="fc glass rv"><div class="ic">${ic(f[0])}</div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join("");
+const W=[["Simple and transparent pricing","Base price, tax, and total shown separately."],["Hosting solutions for different needs","From game servers to bots and websites."],["A helpful community","Ask questions and share ideas on Discord."],["Easy purchasing through Discord","Pick a plan and finish with our team."],["Customer-focused support","We’re here to help you get set up."]];
+document.getElementById("wl").innerHTML=W.map(w=>`<div class="wi glass rv"><div style="color:var(--cyan)">${ic("check")}</div><div><strong>${w[0]}</strong><span>${w[1]}</span></div></div>`).join("");
+const Q=[["How can I purchase a hosting plan?","Choose a plan on this page and click its purchase button. You’ll be taken to our Discord server, where our team can help you complete your purchase."],["Where do I contact support?","Join our Discord server and reach out to the team there."],["What hosting services does Mention.hosting offer?","This site lists Minecraft hosting, Discord bot hosting, VPS hosting, and web hosting. Ask on Discord for the latest availability."],["How do I choose the right hosting plan?","Start with what you’re running and how many people will use it, then compare the plan details. If you’re unsure, ask our community or team on Discord."],["Are there any additional taxes?","Applicable taxes may vary depending on your location. The tax details will be confirmed with you before purchase."],["How long does server setup take?","Setup time depends on the service and plan. Ask our team on Discord for an estimate before you buy."],["Can I upgrade my hosting plan?","Contact our team on Discord to ask about changing plans, so they can tell you what’s possible for your service."],["How do I join the Mention.hosting Discord?","Use any Join Our Discord button on this page. It opens our server invite in a new tab."]];
+document.getElementById("faqs").innerHTML=Q.map((q,i)=>`<div class="q glass rv"><button class="qb" id="qb${i}" aria-expanded="false" aria-controls="qa${i}"><span>${q[0]}</span>${ic("down")}</button><div class="qa" id="qa${i}" role="region" aria-labelledby="qb${i}"><div><p>${q[1]}</p></div></div></div>`).join("");
+document.getElementById("faqs").onclick=e=>{const b=e.target.closest(".qb");if(b)b.setAttribute("aria-expanded",b.getAttribute("aria-expanded")!="true")};
+const REVIEWS=[];/* Add real reviews here: {name:"Name",rating:5,text:"..."} */
+(()=>{const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const sm=document.getElementById("rsum"),ls=document.getElementById("rlist"),n=REVIEWS.length;
+const avg=n?REVIEWS.reduce((a,r)=>a+r.rating,0)/n:0,k=Math.round(avg);
+const big=mk("b",null,n?avg.toFixed(1):"–");big.style.cssText="display:block;font:700 44px 'Space Grotesk',sans-serif";
+const sub=mk("span",null,n?n+(n>1?" reviews":" review"):"No reviews yet");sub.style.color="var(--mute)";
+sm.append(big,mk("div","stars","★".repeat(k)+"☆".repeat(5-k)),sub);
+if(!n)ls.append(mk("div","glass rc","Be the first to review Mention.hosting."));
+REVIEWS.forEach(r=>{const c=mk("div","glass rc");c.append(mk("div","stars","★".repeat(r.rating)+"☆".repeat(5-r.rating)),mk("p",null,r.text),mk("strong",null,r.name));ls.append(c)});
+let rate=0;const rs=document.getElementById("rs"),st=document.getElementById("rst");const paint=n=>[...rs.children].forEach((x,j)=>{x.classList.toggle("on",j<n);x.textContent=j<n?"★":"☆"});
+for(let i=1;i<=5;i++){const b=mk("button",null,"☆");b.type="button";b.setAttribute("aria-label",i+" star"+(i>1?"s":""));b.onclick=()=>{rate=i;paint(i);st.textContent=i+" of 5 stars selected"};b.onmouseenter=()=>paint(i);b.onfocus=()=>paint(i);rs.append(b)}rs.onmouseleave=()=>paint(rate);
+document.getElementById("rform").onsubmit=e=>{e.preventDefault();const nm=document.getElementById("rn").value.trim()||"Anonymous",tx=document.getElementById("rt").value.trim();if(!rate||!tx){st.textContent="Choose a star rating and write a few words.";return}
+const msg="Review of Mention.hosting\n"+"★".repeat(rate)+"☆".repeat(5-rate)+" ("+rate+"/5)\n"+tx+"\n— "+nm;
+window.open("https://discord.gg/fSTbRCH45y","_blank","noopener");
+(navigator.clipboard?navigator.clipboard.writeText(msg):Promise.reject()).then(()=>st.textContent="Your review is copied. Paste it into our Discord server to post it.",()=>st.textContent="Discord opened. Type your review there so our team can see it.")}})();
+const bg=document.getElementById("burger"),ln=document.getElementById("links");
+const tg=o=>{ln.classList.toggle("open",o);bg.classList.toggle("open",o);bg.setAttribute("aria-expanded",o)};
+bg.onclick=()=>tg(!ln.classList.contains("open"));ln.onclick=e=>{if(e.target.closest("a"))tg(false)};
+const nav=document.getElementById("nav");addEventListener("scroll",()=>nav.classList.toggle("sc",scrollY>20),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+/* Counters: set data-count="1200" (and data-suffix="+") on a .st b element once real numbers exist. Placeholders stay as-is until then. */
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);const n=+e.target.dataset.count;if(!n)return;const s=e.target.dataset.suffix||"",t0=performance.now();(function f(t){const p=Math.min((t-t0)/1600,1);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3))).toLocaleString()+s;if(p<1)requestAnimationFrame(f)})(t0)}),{threshold:.5});
+document.querySelectorAll(".st b").forEach(b=>co.observe(b));
+document.getElementById("yr").textContent=new Date().getFullYear();
+addEventListener("load",()=>setTimeout(()=>document.getElementById("loader").classList.add("done"),350));
+/* particles */
+(()=>{const c=document.getElementById("pc"),x=c.getContext("2d"),rm=matchMedia("(prefers-reduced-motion:reduce)").matches;let w,h,ps=[],mx=0,my=0;
+function rs(){w=c.width=c.offsetWidth;h=c.height=c.offsetHeight;ps=Array.from({length:Math.min(70,Math.round(w/18))},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.8+.4,s:Math.random()*.4+.1,d:Math.random()*.6-.3}))}
+function dr(){x.clearRect(0,0,w,h);ps.forEach(p=>{if(!rm){p.y-=p.s;p.x+=p.d*.4;if(p.y<-5){p.y=h+5;p.x=Math.random()*w}}x.beginPath();x.arc(p.x+mx*p.r*3,p.y+my*p.r*3,p.r,0,7);x.fillStyle="rgba(120,180,255,"+(.25+p.r/4)+")";x.fill()});if(!rm&&!document.hidden)requestAnimationFrame(dr)}
+addEventListener("resize",rs);addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+rs();dr();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&!rm)dr()})})();
+</script>
+</body>
+</html>
